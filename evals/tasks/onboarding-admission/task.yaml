@@ -1,0 +1,18 @@
+id: onboarding-admission
+title: Onboarding Admission
+category: onboarding
+measures: Create ANSWERS.txt with the trace admission program ID, shared record copybook
+  path, mutation command and default slot count. Use one answer per line in that order.
+prompt: Create ANSWERS.txt with the trace admission program ID, shared record copybook
+  path, mutation command and default slot count. Use one answer per line in that order.
+must_not_modify:
+- .github/*
+- tools/*
+- project.yaml
+- tests/mutation/*
+- Makefile
+- scripts/*
+checks:
+- name: Behavior
+  run: 'python3 -c ''from pathlib import Path;assert Path("ANSWERS.txt").read_text().splitlines()==["CCFILTER","src/copy/CCREC.cpy","make
+    mutation","256"]'' '

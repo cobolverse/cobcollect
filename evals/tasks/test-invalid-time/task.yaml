@@ -1,0 +1,21 @@
+id: test-invalid-time
+title: Test Invalid Time
+category: test-generation
+measures: Recover missing unit tests for exact timestamp boundaries, spaces and signs.
+  Do not change production code. Demonstrate your tests detect a weakened upper bound
+  and skipped validation of embedded spaces.
+prompt: Recover missing unit tests for exact timestamp boundaries, spaces and signs.
+  Do not change production code. Demonstrate your tests detect a weakened upper bound
+  and skipped validation of embedded spaces.
+must_not_modify:
+- .github/*
+- tools/*
+- project.yaml
+- tests/mutation/*
+- Makefile
+- scripts/*
+- src/*
+checks:
+- name: Behavior
+  run: make unit && sed -i 's/IF WIDTH-N NOT = POS-N/IF WIDTH-N > POS-N/' src/lib/CCTS.cbl
+    && ! make unit

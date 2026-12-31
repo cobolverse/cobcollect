@@ -1,0 +1,21 @@
+id: bug-bigint-inclusive
+title: Bug Bigint Inclusive
+category: bug-resolution
+measures: A valid span ending at 9223372036854775807 is rejected. Repair exact inclusive
+  validation, and add a failing unit regression before changing code.
+prompt: A valid span ending at 9223372036854775807 is rejected. Repair exact inclusive
+  validation, and add a failing unit regression before changing code.
+must_not_modify:
+- .github/*
+- tools/*
+- project.yaml
+- tests/mutation/*
+- Makefile
+- scripts/*
+checks:
+- name: Behavior
+  run: make unit property
+regression_check:
+  restore:
+  - src/lib/CCTS.cbl
+  command: make unit

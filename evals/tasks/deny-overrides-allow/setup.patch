@@ -1,0 +1,11 @@
+--- a/src/codec/CCFILTER.cbl
++++ b/src/codec/CCFILTER.cbl
+@@ -482,7 +482,7 @@
+                                EXIT PERFORM
+                            END-IF
+                        END-PERFORM
+-                       IF J > CC-DENY-COUNT
++                       IF J >= CC-DENY-COUNT
+                            MOVE BUF(VV(F):VL(F)) TO TEXT-VALUE
+                            EXIT PARAGRAPH
+                        END-IF
