@@ -33,3 +33,5 @@ These are proposed checks. There are no execution results yet.
 ## Properties
 
 Generate at least 5,000 replayable cases. Reordering object keys must preserve projected values. Filtering an already filtered export with the same policy must preserve its semantic content. For structurally valid batches, accepted plus rejected equals the input count. Replacing one unlisted label with another valid unlisted label cannot change output. Compare exact decimal strings to an independent arbitrary-precision oracle. Keep mutation at least 95%, line coverage at least 90%, and warnings fatal.
+
+For the Java and Python case use an official Collector to bridge protobuf to OTLP/HTTP JSON if needed. Supply authenticated headers in the private environment. Use manual SDK context propagation in COBOL and matching allowlists at both receiver and store.
