@@ -113,6 +113,7 @@ build/bin/ccprop: tests/property/CCPROP.cbl src/codec/CCFILTER.cbl $(LIB_SRC) $(
 .PHONY: integration
 integration: build ## private HTTP, recovery and forwarding checks
 	@python3 tests/integration/receiver.py
+	@python3 tests/integration/boundaries.py
 	@python3 tests/integration/recovery.py
 	@python3 tests/integration/outage.py
 

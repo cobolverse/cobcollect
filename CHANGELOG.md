@@ -13,6 +13,9 @@ All notable changes to this project are documented here. The format is
 ### Added
 
 - Created from cobolverse/cob_template.
-- Proposed [trace-receiver](specs/proposed/trace-receiver/SPEC.md) for human review.
+- Implemented an experimental [trace receiver](specs/implemented/trace-receiver/SPEC.md) with label policies, exact timestamps, private files, durable forwarding, retry and quarantine.
+- Added [The Telemetry Factory](specs/implemented/interactive-pages/SPEC.md), a cob3d simulation and synthetic outage replay.
 
-- Proposed a static [interactive site](specs/proposed/interactive-pages/SPEC.md) for review.
+### Removed
+
+- Retired the template CARDCHK and LUHNCHK examples with owner approval.

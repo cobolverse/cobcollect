@@ -1,7 +1,7 @@
 # Glossary
 
 **88-level (condition name).** A named value of a data item:
-`88 LUHN-OK VALUE "00"` lets code say `IF LUHN-OK` and `SET LUHN-OK TO TRUE`.
+`88 CC-OK VALUE "00"` lets code say `IF CC-OK` and `SET CC-OK TO TRUE`.
 
 **Agent run report.** A JSON record of what an agent did in one task
 (`agent-runs/`, `docs/OBSERVABILITY.md`).
@@ -34,9 +34,6 @@ indicator (`*` comment, `-` continuation), 8-72 code, 73+ ignored.
 **LINKAGE SECTION.** The data a subprogram receives from its caller
 (`PROCEDURE DIVISION USING ...`).
 
-**Luhn algorithm.** The mod 10 check-digit scheme on card numbers; catches all
-single-digit errors and most adjacent swaps (not `09` <-> `90`).
-
 **Mutation score.** Killed mutants / (killed + survived).
 
 **Paragraph.** A named block of COBOL statements, run with `PERFORM`.
@@ -49,10 +46,10 @@ single-digit errors and most adjacent swaps (not `09` <-> `90`).
 **Protected path.** A path agents may not change without a person's approval
 (`project.yaml: protected_paths`).
 
-**Reference modification.** A substring: `LUHN-NUMBER(5:1)` is the 5th
+**Reference modification.** A substring: `CC-INPUT(5:1)` is the 5th
 character (1-based).
 
-**Spec / test case ID.** A spec in `specs/` lists cases like `TC-LUHN-007`;
+**Spec / test case ID.** A spec in `specs/` lists cases like `TC-RECV-007`;
 the test proving a case names it.
 
 **Subprogram.** A COBOL program run with `CALL`, ending in `GOBACK`.

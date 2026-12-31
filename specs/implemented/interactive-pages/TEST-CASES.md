@@ -1,6 +1,6 @@
 # Acceptance for The Telemetry Factory
 
-All checks below are proposed. No reference images or runtime results have been produced.
+See IMPLEMENTATION.md for browser checks and pending reference review.
 
 | ID | Action | Expected |
 |---|---|---|

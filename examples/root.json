@@ -1,0 +1,14 @@
+{
+  "resourceSpans": [{
+    "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "bench"}}]},
+    "scopeSpans": [{
+      "spans": [{
+        "name": "ARITH",
+        "traceId": "11111111111111111111111111111111",
+        "spanId": "2222222222222222",
+        "startTimeUnixNano": "1750000000000000001",
+        "endTimeUnixNano": "1750000000000000101"
+      }]
+    }]
+  }]
+}

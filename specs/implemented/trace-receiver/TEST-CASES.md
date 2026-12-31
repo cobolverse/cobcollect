@@ -1,6 +1,6 @@
 # Trace receiver acceptance cases
 
-These are proposed checks. There are no execution results yet.
+See IMPLEMENTATION.md for exercised paths and gaps in release evidence.
 
 | ID | Stimulus | Required observation |
 |---|---|---|
