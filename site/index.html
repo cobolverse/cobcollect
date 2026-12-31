@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101923">
+<title>cobcollect · The Telemetry Factory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./factory.css">
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="#demo"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 33V12l10-6v10l10-6v10l10-6v19z"/><path stroke="#141e27" stroke-width="4" d="M8 26h5m4 0h5m4 0h3"/></svg>cobcollect</a>
+<nav aria-label="Primary"><a href="#demo">Factory</a><a href="#install">Install</a><a href="#api">API</a><a href="#architecture">Design</a><a href="#benchmarks">Results</a></nav>
+<a class="repo" href="https://github.com/cobolverse/cobcollect">GitHub ↗</a></div></header>
+<main class="wrap">
+<section id="demo">
+<div class="title"><div><p class="eyebrow">COBOLverse &nbsp; / &nbsp; Trace collector</p>
+<h1>The Telemetry Factory</h1></div>
+<div class="tabs" aria-label="Mode"><button id="sim" aria-pressed="true">Simulation</button><button id="replay" aria-pressed="false">Recorded outage</button></div></div>
+<div class="plant">
+<div class="stage">
+<div class="scene"><canvas id="view" aria-label="A 3D steel mill, with one crate per occupied slot. Select a pallet below."></canvas>
+<div id="fallback" hidden></div><div id="pins"></div>
+<div class="status"><span id="live">Preparing scene</span><span id="clock">00.0 s</span></div>
+<div class="legend"><span>● Queued</span><span>● In flight</span><span>● Retry</span><span>● Held</span></div>
+</div>
+<div class="metrics" aria-live="off">
+<div>Queue<b id="queue">0 / 8</b></div><div>Delivered<b id="sent">0</b></div>
+<div>Refused<b id="refused">0</b></div><div>Retries<b id="retries">0</b></div>
+<div>Held<b id="held">0</b></div>
+</div>
+</div>
+<aside><div class="strip"><h2>Line controls</h2><span id="state">Idle</span></div>
+<div id="inputs"></div>
+<label class="switch"><input type="checkbox" id="down">Network outage</label>
+<div class="actions"><button id="run">Run</button><button id="step">Step</button><button id="reset">Reset</button></div>
+<p id="advice">Pause to adjust the line. Toggle an outage at any time.</p>
+</aside>
+</div>
+<div id="error" role="alert" hidden><span></span> <button id="retry">Retry</button> <a href="#api">Documentation</a></div>
+<div class="note"><p id="origin"></p><span>Powered by cob3d + cobgl</span></div>
+<div class="inspect"><div class="strip"><h2>Batch ledger</h2><span id="summary"></span></div>
+<div id="batches" aria-label="Choose a batch"></div><p role="status" id="detail"></p></div>
+</section>
+<section id="install"><p class="eyebrow">01 / Local build</p><h2>Start a private collector</h2>
+<p>On Linux with GnuCOBOL 3.2, install the development headers for libmicrohttpd, libcurl and OpenSSL. Run from this checkout. Keep your token and queue out of source control.</p>
+<pre><code>make build
+umask 077
+d=$(mktemp -d)
+mkdir "$d/queue"
+openssl rand -hex 32 &gt; "$d/token"
+export COBCOLLECT_DIRECTORY="$d/queue"
+export COBCOLLECT_TOKEN_FILE="$d/token"
+export COBCOLLECT_MODE=file
+build/cobcollect</code></pre></section>
+<section id="api"><p class="eyebrow">02 / HTTP contract</p><h2>POST /v1/traces</h2>
+<p>Use OTLP JSON and a Bearer token at 127.0.0.1:4318. The limit is 128 spans and 1 MiB per request. A successful reply follows a durable commit. Check the partialSuccess field for rejected spans. Full queues return 429 with Retry-After. Anonymous GET /readyz and /healthz expose status only.</p>
+<a href="https://github.com/cobolverse/cobcollect/blob/main/specs/implemented/trace-receiver/SPEC.md">Read the receiver contract ↗</a></section>
+<section id="architecture"><p class="eyebrow">03 / Architecture</p><h2>Intake → projection → storage → export</h2>
+<p>The intake dock validates framing and authentication. The sorting machine keeps allowed labels and exact timestamps. Each pallet uses one disk slot. The departure terminal sends one batch at a time, then reclaims its slot or schedules a retry. The eighth failed attempt holds a slot for operator review.</p>
+<p>The simulation forms batches after deterministic sampling. These two controls are educational. The collector receives complete batches. Simulated backoff is fixed while the receiver uses jitter. A tick represents 100 ms. A new run resets all counters.</p>
+</section>
+<section id="examples"><p class="eyebrow">04 / Example</p><h2>Reproduce the outage</h2>
+<p>Stop any other listener on port 4318. The test starts a real forwarding process, fills four slots with ten spans each, observes the fifth refusal and starts the receiving endpoint. The replay uses only safe aggregate snapshots. Its ledger omits per-batch guesses.</p>
+<pre><code>make build
+python3 tests/integration/outage.py
+cat build/outage.json</code></pre></section>
+<section id="benchmarks"><p class="eyebrow">05 / Results</p><h2>One bounded recovery run</h2>
+<p id="result">Choose Recorded outage to inspect the local fixture.</p>
+<p>These are synthetic functional observations. No sustained throughput benchmark has been published.</p></section>
+</main>
+<footer><div class="wrap">COBOLverse <a href="https://cobolverse.github.io/cobotel/">cobotel</a> <a href="https://cobolverse.github.io/cobserve/">cobserve</a> <a href="https://cobolverse.github.io/cobol-bench/">cobol-bench</a></div></footer>
+<script type="module" src="./app.js"></script>
+</body></html>
