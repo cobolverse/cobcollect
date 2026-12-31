@@ -6,7 +6,7 @@ COBC     ?= cobc
 COBFLAGS ?= -Wall -Werror
 PYTHON   ?= python3
 # GnuCOBOL's default C flags repeat -D_FORTIFY_SOURCE and gcc warns about it.
-export COB_CFLAGS ?= -pipe
+export COB_CFLAGS ?= -pipe -std=gnu17
 
 BIN      := build/cobcollect
 APP_SRC  := src/app/COBCOLLECT.cbl src/codec/CCFILTER.cbl
