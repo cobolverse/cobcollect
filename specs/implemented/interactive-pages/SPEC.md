@@ -1,7 +1,7 @@
 ---
 id: interactive-pages
 title: The Telemetry Factory
-status: approved
+status: implemented
 owner: "@iladin"
 approved_by: "@iladin"
 interfaces: [pages]

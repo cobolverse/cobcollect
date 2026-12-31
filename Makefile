@@ -115,3 +115,11 @@ integration: build ## private HTTP, recovery and forwarding checks
 	@python3 tests/integration/receiver.py
 	@python3 tests/integration/recovery.py
 	@python3 tests/integration/outage.py
+
+.PHONY: site site-check
+site: ## package the verified static release in build/pages
+	@$(PYTHON) scripts/site.py
+
+site-check: site ## run the native and browser-target factory models
+	@node tests/browser/model.mjs
+	@$(PYTHON) tests/browser/release.py

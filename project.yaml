@@ -33,6 +33,8 @@ toolchain:
 
 # The whole interface. Every command is a make target; CI runs the same ones.
 commands:
+  site: make site
+  site_check: make site-check
   setup: make setup
   build: make build
   test: make test
@@ -73,11 +75,16 @@ architecture:
       kind: main
       description: Local OTLP receiver and retry decisions.
       depends_on: [lib, copybooks, platform, codec]
+    - name: pages
+      path: site/model
+      kind: tool
+      description: Fixed-format simulation shared by the site and native reference tests.
+      depends_on: []
     - name: tests
       path: tests
       kind: test
       description: Unit (cutlass), property and golden tests.
-      depends_on: [lib, app, copybooks, platform, codec]
+      depends_on: [lib, app, copybooks, platform, codec, pages]
 
   constraints:
     - rule: no_dependency
@@ -90,7 +97,7 @@ architecture:
       reason: Copybooks are leaves; a COPY inside a COPY hides layout changes.
     - rule: no_cycles
     - rule: no_go_to
-      in: [lib, app, codec, platform]
+      in: [lib, app, codec, platform, pages]
       reason: Structured code only, so paragraphs can be tested alone.
 
   entry_points:
@@ -117,6 +124,11 @@ interfaces:
   - name: trace-files
     kind: file
     spec: specs/implemented/trace-receiver/SPEC.md
+    stability: experimental
+
+  - name: pages
+    kind: api
+    spec: specs/implemented/interactive-pages/SPEC.md
     stability: experimental
 
 quality:
@@ -162,3 +174,5 @@ generated:
     command: make docs
   - path: build/
     command: make build
+  - path: build/pages/
+    command: make site
