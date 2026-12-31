@@ -8,8 +8,8 @@ PYTHON   ?= python3
 # GnuCOBOL's default C flags repeat -D_FORTIFY_SOURCE and gcc warns about it.
 export COB_CFLAGS ?= -pipe
 
-BIN      := build/cardchk
-APP_SRC  := src/app/CARDCHK.cbl
+BIN      := build/cobcollect
+APP_SRC  := src/app/COBCOLLECT.cbl src/codec/CCFILTER.cbl
 LIB_SRC  := $(wildcard src/lib/*.cbl)
 COPYBOOK := $(wildcard src/copy/*.cpy)
 
@@ -27,13 +27,19 @@ help: ## list the targets
 setup: ## check the toolchain, install what's missing (idempotent)
 	@scripts/setup.sh
 
-build: $(BIN) ## compile build/cardchk
+build: $(BIN) ## compile build/cobcollect
 
-$(BIN): $(APP_SRC) $(LIB_SRC) $(COPYBOOK)
+NATIVE := build/ccio.o build/queue.o
+build/%.o: src/platform/%.c src/platform/queue.h
 	@mkdir -p build
-	$(COBC) -x $(COBFLAGS) -I src/copy -o $@ $(APP_SRC) $(LIB_SRC)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -O2 -c -o $@ $<
+
+$(BIN): $(NATIVE) $(APP_SRC) $(LIB_SRC) $(COPYBOOK)
+	@mkdir -p build
+	$(COBC) -x $(COBFLAGS) -I src/copy -o $@ $(APP_SRC) $(LIB_SRC) $(NATIVE) -lmicrohttpd -lcurl -lcrypto
 
 test: ## every test suite: unit, property, golden
+	@$(MAKE) --no-print-directory integration
 	@scripts/test.sh
 
 test-fast: ## the same suites with fewer property cases (mutation runs this)
@@ -99,3 +105,13 @@ update-cutlass: ## re-vendor cutlass at its newest commit
 
 clean: ## remove build output
 	rm -rf build
+
+build/bin/ccprop: tests/property/CCPROP.cbl src/codec/CCFILTER.cbl $(LIB_SRC) $(COPYBOOK)
+	@mkdir -p build/bin
+	$(COBC) -x $(COBFLAGS) --debug -I src/copy -o $@ $(filter %.cbl,$^)
+
+.PHONY: integration
+integration: build ## private HTTP, recovery and forwarding checks
+	@python3 tests/integration/receiver.py
+	@python3 tests/integration/recovery.py
+	@python3 tests/integration/outage.py

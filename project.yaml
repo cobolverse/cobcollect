@@ -26,6 +26,9 @@ project:
 toolchain:
   cobc: ">=3.2 <4"      # GnuCOBOL 3.2 (Ubuntu 26.04: apt install gnucobol3); not gnucobol4
   python: ">=3.10"      # the checks in tools/; PyYAML, jsonschema
+  libmicrohttpd: ">=0.9.75"
+  libcurl: ">=7.81"
+  openssl: ">=3.0"
   cutlass: 8d0cb2ce7bbe70806caad3c05d038e4ed01d2ca82061d25a17e2002f7c6fd21c
 
 # The whole interface. Every command is a make target; CI runs the same ones.
@@ -54,16 +57,27 @@ architecture:
       description: Business logic, called with a copybook record. No I/O.
       depends_on: [copybooks]
       forbidden_statements: [DISPLAY, ACCEPT, OPEN, READ, WRITE, "STOP RUN"]
+    - name: codec
+      path: src/codec
+      kind: subprogram
+      description: Bounded in-memory UTF-8 parser and projection.
+      depends_on: [lib, copybooks]
+      forbidden_statements: [DISPLAY, ACCEPT, OPEN, READ, WRITE, "STOP RUN"]
+    - name: platform
+      path: src/platform
+      kind: subprogram
+      description: Linux storage, libmicrohttpd and libcurl adapters.
+      depends_on: [copybooks]
     - name: app
       path: src/app
       kind: main
-      description: The command-line program. Reads stdin, writes stdout.
-      depends_on: [lib, copybooks]
+      description: Local OTLP receiver and retry decisions.
+      depends_on: [lib, copybooks, platform, codec]
     - name: tests
       path: tests
       kind: test
       description: Unit (cutlass), property and golden tests.
-      depends_on: [lib, app, copybooks]
+      depends_on: [lib, app, copybooks, platform, codec]
 
   constraints:
     - rule: no_dependency
@@ -76,26 +90,34 @@ architecture:
       reason: Copybooks are leaves; a COPY inside a COPY hides layout changes.
     - rule: no_cycles
     - rule: no_go_to
-      in: [lib, app]
+      in: [lib, app, codec, platform]
       reason: Structured code only, so paragraphs can be tested alone.
 
   entry_points:
-    - program: CARDCHK
+    - program: COBCOLLECT
       component: app
-      binary: build/cardchk
+      binary: build/cobcollect
 
 # Public interfaces. Changing a stable one is a breaking change: it needs a
 # spec in specs/proposed/, the owners' approval and a major version bump.
 interfaces:
-  - name: LUHNCHK
+  - name: CCFILTER
     kind: call
-    record: src/copy/LUHNREC.cpy
-    spec: specs/implemented/luhn-check/SPEC.md
-    stability: stable
-  - name: cardchk
+    record: src/copy/CCREC.cpy
+    spec: specs/implemented/trace-receiver/SPEC.md
+    stability: experimental
+  - name: cobcollect
     kind: cli
-    spec: specs/implemented/cardchk-cli/SPEC.md
-    stability: stable
+    spec: specs/implemented/trace-receiver/SPEC.md
+    stability: experimental
+  - name: traces-http
+    kind: api
+    spec: specs/implemented/trace-receiver/SPEC.md
+    stability: experimental
+  - name: trace-files
+    kind: file
+    spec: specs/implemented/trace-receiver/SPEC.md
+    stability: experimental
 
 quality:
   warnings_are_errors: true      # cobc -Wall -Werror

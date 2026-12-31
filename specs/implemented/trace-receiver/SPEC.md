@@ -1,7 +1,7 @@
 ---
 id: trace-receiver
 title: Collect and durably hand off a bounded subset of OTLP JSON traces
-status: approved
+status: implemented
 owner: "@iladin"
 approved_by: "@iladin"
 interfaces: [cobcollect, traces-http, trace-files, CCFILTER]

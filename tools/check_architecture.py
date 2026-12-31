@@ -56,6 +56,9 @@ def analyse(root: Path, data: dict):
     parsed = {}
     owner = {}
     programs: dict[str, str] = {}
+    for source in (root / "src/platform").glob("*.c"):
+        for symbol in re.findall(r"^int ([A-Z][A-Z0-9]+)\(", source.read_text(), re.M):
+            programs[symbol] = component_of(source, comps, root)
     copybooks: dict[str, str] = {}
     for f in files:
         rel = f.relative_to(root).as_posix()

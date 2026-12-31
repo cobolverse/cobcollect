@@ -3,12 +3,21 @@
 graph TD
     copybooks["copybooks<br/><small>src/copy</small>"]
     lib["lib<br/><small>src/lib</small>"]
+    codec["codec<br/><small>src/codec</small>"]
+    platform["platform<br/><small>src/platform</small>"]
     app["app<br/><small>src/app</small>"]
     tests["tests<br/><small>tests</small>"]
     lib --> copybooks
+    codec --> lib
+    codec --> copybooks
+    platform --> copybooks
     app --> lib
     app --> copybooks
+    app --> platform
+    app --> codec
     tests --> lib
     tests --> app
     tests --> copybooks
+    tests --> platform
+    tests --> codec
     lib -. forbidden .-x app

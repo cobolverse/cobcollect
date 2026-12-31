@@ -16,8 +16,8 @@ SOURCE_SUFFIXES = (".cbl", ".cob", ".cpy")
 
 _FREE_DIRECTIVE = re.compile(r">>\s*SOURCE\s+FORMAT\s+(IS\s+)?FREE", re.I)
 _COPY = re.compile(r"\bCOPY\s+\"?([A-Z0-9][A-Z0-9-]*)\"?", re.I)
-_CALL = re.compile(r"\bCALL\s+([\"'])([^\"']+)\1", re.I)
-_PROGRAM_ID = re.compile(r"\bPROGRAM-ID\.\s*\"?([A-Z0-9][A-Z0-9-]*)", re.I)
+_CALL = re.compile(r"\bCALL\s+(?:STATIC\s+)?([\"'])([^\"']+)\1", re.I)
+_PROGRAM_ID = re.compile(r"\b(?:PROGRAM-ID\.|ENTRY)\s*\"?([A-Z0-9][A-Z0-9-]*)", re.I)
 _STRING = re.compile(r"\"(?:[^\"]|\"\")*\"|'(?:[^']|'')*'")
 
 
