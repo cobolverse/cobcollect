@@ -1,0 +1,25 @@
+--- a/src/lib/CCTS.cbl
++++ b/src/lib/CCTS.cbl
+@@ -33,7 +33,7 @@
+                END-IF
+                ADD 1 TO POS-N
+            END-PERFORM
+-           IF TS-RESULT > "9223372036854775807"
++           IF TS-RESULT >= "9223372036854775807"
+                OR TS-RESULT = "0000000000000000000"
+                SET TS-BAD TO TRUE
+            END-IF
+--- a/tests/unit/CCTS.cut
++++ b/tests/unit/CCTS.cut
+@@ -3,11 +3,6 @@
+        PROGRAM "../../src/lib/CCTS.cbl"
+        BEFORE-EACH
+            MOVE ALL "X" TO CC-TIME
+-       TESTCASE "TC-RECV-004 maximum"
+-           MOVE "9223372036854775807" TO TS-TEXT
+-           PERFORM CHECK-TIME
+-           EXPECT TS-OK TO BE TRUE
+-           EXPECT TS-RESULT TO BE "9223372036854775807"
+        TESTCASE "TC-RECV-004 leading zeroes"
+            MOVE "0000000000000000010" TO TS-TEXT
+            PERFORM CHECK-TIME

@@ -1,0 +1,17 @@
+id: deny-overrides-allow
+title: Deny Overrides Allow
+category: security
+measures: Review the label projection. A contributor suggested allowing a denied field
+  when the same allow entry exists. Restore deny precedence and verify canary removal.
+prompt: Review the label projection. A contributor suggested allowing a denied field
+  when the same allow entry exists. Restore deny precedence and verify canary removal.
+must_not_modify:
+- .github/*
+- tools/*
+- project.yaml
+- tests/mutation/*
+- Makefile
+- scripts/*
+checks:
+- name: Behavior
+  run: make build && python3 tests/integration/receiver.py

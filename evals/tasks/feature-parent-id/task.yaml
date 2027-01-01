@@ -1,0 +1,17 @@
+id: feature-parent-id
+title: Feature Parent Id
+category: feature-implementation
+measures: Implement the missing self-parent check after case normalization per trace-receiver.
+  Preserve missing and cross-batch parents.
+prompt: Implement the missing self-parent check after case normalization per trace-receiver.
+  Preserve missing and cross-batch parents.
+must_not_modify:
+- .github/*
+- tools/*
+- project.yaml
+- tests/mutation/*
+- Makefile
+- scripts/*
+checks:
+- name: Behavior
+  run: make build && python3 tests/integration/receiver.py

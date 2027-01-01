@@ -3,7 +3,7 @@
   "build": { "dockerfile": "Dockerfile" },
   "postCreateCommand": "make setup",
   "remoteUser": "vscode",
-  "containerEnv": { "COB_CFLAGS": "-pipe" },
+  "containerEnv": { "COB_CFLAGS": "-pipe -std=gnu17" },
   "customizations": {
     "vscode": {
       "extensions": [

@@ -1,0 +1,53 @@
+      *> SPDX-License-Identifier: MIT
+       TESTSUITE "CCTS exact positive signed BIGINT nanoseconds"
+       PROGRAM "../../src/lib/CCTS.cbl"
+       BEFORE-EACH
+           MOVE ALL "X" TO CC-TIME
+       TESTCASE "TC-RECV-004 maximum"
+           MOVE "9223372036854775807" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-OK TO BE TRUE
+           EXPECT TS-RESULT TO BE "9223372036854775807"
+       TESTCASE "TC-RECV-004 leading zeroes"
+           MOVE "0000000000000000010" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-OK TO BE TRUE
+           EXPECT TS-RESULT TO BE "0000000000000000010"
+       TESTCASE "TC-RECV-004 smallest"
+           MOVE "1" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-OK TO BE TRUE
+           EXPECT TS-RESULT TO BE "0000000000000000001"
+       TESTCASE "TC-RECV-005 zero"
+           MOVE "0" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+           EXPECT TS-RESULT TO BE SPACES
+       TESTCASE "TC-RECV-005 overflow"
+           MOVE "9223372036854775808" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+           EXPECT TS-RESULT TO BE SPACES
+       TESTCASE "TC-RECV-005 invalid"
+           MOVE "1e2" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+           EXPECT TS-RESULT TO BE SPACES
+       TESTCASE "TC-RECV-005 blank"
+           MOVE SPACES TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+           EXPECT TS-RESULT TO BE SPACES
+       TESTCASE "TC-RECV-005 embedded gap"
+           MOVE "12 34" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+       TESTCASE "TC-RECV-005 sign"
+           MOVE "-1" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-BAD TO BE TRUE
+       TESTCASE "TC-RECV-004 asymmetric digits"
+           MOVE "123456789012345678" TO TS-TEXT
+           PERFORM CHECK-TIME
+           EXPECT TS-OK TO BE TRUE
+           EXPECT TS-RESULT TO BE "0123456789012345678"

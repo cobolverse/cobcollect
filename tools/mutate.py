@@ -19,7 +19,7 @@ run fails and lists every survivor, which is the list of tests to write.
 
   tools/mutate.py                    all targets
   tools/mutate.py --list             show the mutants, run nothing
-  tools/mutate.py --only LUHNCHK:118 mutants on one line
+  tools/mutate.py --only CCTS:118 mutants on one line
   JOBS=8 tools/mutate.py
 """
 
@@ -183,7 +183,7 @@ def load_equivalent() -> dict[str, str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--list", action="store_true")
-    ap.add_argument("--only", help="PROGRAM:LINE, e.g. LUHNCHK:118")
+    ap.add_argument("--only", help="PROGRAM:LINE, e.g. CCTS:118")
     ap.add_argument("--json", type=Path,
                     default=ROOT / "build/mutation.json")
     ap.add_argument("--timeout", type=int, default=120)

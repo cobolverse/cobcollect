@@ -16,7 +16,7 @@ COBFLAGS=${COBFLAGS:--Wall -Werror}
 # Tests build with runtime checks: an out-of-range subscript or reference
 # modification stops the program instead of reading a neighbour's bytes.
 TEST_COBFLAGS=${TEST_COBFLAGS:--debug}
-export COB_CFLAGS=${COB_CFLAGS:--pipe}
+export COB_CFLAGS=${COB_CFLAGS:--pipe -std=gnu17}
 OUT=build/test-results
 mkdir -p "$OUT" build/bin
 suites=("$@")
@@ -51,9 +51,9 @@ run_unit() {
 run_property() {
   local start=$SECONDS
   # shellcheck disable=SC2086 # COBFLAGS is a list of flags
-  if $COBC -x $COBFLAGS $TEST_COBFLAGS -I src/copy -o build/bin/luhnprop \
-       tests/property/LUHNPROP.cbl src/lib/LUHNCHK.cbl; then
-    if ./build/bin/luhnprop; then
+  if $COBC -x $COBFLAGS $TEST_COBFLAGS -I src/copy -o build/bin/ccprop \
+       tests/property/CCPROP.cbl src/codec/CCFILTER.cbl src/lib/CCTS.cbl; then
+    if python3 tests/property/projection.py; then
       record property 1 0 $((SECONDS - start))
     else
       record property 0 1 $((SECONDS - start))
@@ -68,7 +68,7 @@ run_property() {
 # writes files can't pass by accident because of a previous run.
 run_golden() {
   local start=$SECONDS passed=0 failed=0 root=$PWD
-  if ! make --no-print-directory -s build; then
+  if ! make --no-print-directory -s build/bin/ccprop; then
     record golden 0 1 0
     return
   fi
@@ -78,7 +78,7 @@ run_golden() {
     [ -f "tests/golden/$name.rc" ] && want_rc=$(cat "tests/golden/$name.rc")
     dir=$root/build/golden/$name
     mkdir -p "$dir"
-    (cd "$dir" && "$root/build/cardchk" < "$root/$input" > out.txt 2> err.txt)
+    (cd "$dir" && "$root/build/bin/ccprop" < "$root/$input" > out.txt 2> err.txt)
     got_rc=$?
     if diff -u "tests/golden/$name.out" "$dir/out.txt" > "$dir/diff.txt" \
         && [ "$got_rc" = "$want_rc" ]; then

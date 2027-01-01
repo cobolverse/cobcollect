@@ -9,7 +9,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.." || exit 2
 check_only=${1:-}
 
-APT_PACKAGES=(gnucobol3 python3 python3-yaml python3-jsonschema make git shellcheck)
+APT_PACKAGES=(gnucobol3 gcc libmicrohttpd-dev libcurl4-openssl-dev libssl-dev nodejs python3 python3-yaml python3-jsonschema make git shellcheck)
 missing=()
 
 need() { # command package
@@ -23,6 +23,11 @@ need() { # command package
 
 echo "Toolchain (project.yaml: toolchain):"
 need cobc gnucobol3
+need gcc gcc
+need node nodejs
+for h in microhttpd.h curl/curl.h openssl/crypto.h; do
+  if ! echo "#include <$h>" | gcc -x c -E - >/dev/null 2>&1; then missing+=(libmicrohttpd-dev libcurl4-openssl-dev libssl-dev); break; fi
+done
 need python3 python3
 need make make
 need git git

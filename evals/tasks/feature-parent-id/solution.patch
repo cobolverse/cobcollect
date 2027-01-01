@@ -1,0 +1,10 @@
+--- a/src/codec/CCFILTER.cbl
++++ b/src/codec/CCFILTER.cbl
+@@ -548,6 +548,7 @@
+            MOVE ID-TEXT(1:16) TO SPAN-ID
+            MOVE "parentSpanId" TO SELECTOR PERFORM EXTRACT-ID
+            MOVE ID-TEXT(1:16) TO PARENT-ID
++           IF PARENT-ID = SPAN-ID MOVE 0 TO VALID-ROW END-IF
+            MOVE "startTimeUnixNano" TO SELECTOR
+            PERFORM EXTRACT-NS
+            MOVE TS-RESULT TO START-NS

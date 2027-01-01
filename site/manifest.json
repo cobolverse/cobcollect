@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "project": "cobcollect",
+  "synthetic": true,
+  "producer": "a75af4ceff94fcdd68879a7c50cb56bf2787cdd4",
+  "slots": 4,
+  "batch": 10,
+  "assets": [
+    {
+      "path": "data/outage.json",
+      "length": 2530,
+      "sha256": "efd7957427aaca65312882d86feffe93ea1623d2a1db87bafa34b61772ba4762"
+    }
+  ]
+}
