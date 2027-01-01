@@ -5,7 +5,7 @@ COBCOLLECT dispatches filter and exporter outcomes. CCFILTER owns a bounded iter
 ## Verification scope
 
 - TC-RECV-001 through 014 and 020 have loopback examples in receiver.py and boundaries.py. They cover ordering, limits including chunked bodies, policy precedence, exact IDs and nanoseconds, ignored payloads, authentication, slot pressure and restart. The transport library handles framing, header memory, connection caps and inactivity timeout. A timed-out connection can close before a status is writable. A complete adversarial transport matrix is pending.
-- TC-RECV-015 and 016 exercise a failing exclusive temp creation, crash recovery, ownership and policy checks, and tampering. Disk exhaustion and a kill at each individual sync boundary remain pending.
+- TC-RECV-015 and 016 exercise failed exclusive creation, permission drift, crash recovery, policy checks, changed or unidentified temporary bytes, unexpected inventory and tampering. The queue probe interrupted all 14 sync barriers with abrupt exit and simulated ENOSPC. Each case reopened twice. Real power-loss behavior and physical disk exhaustion remain unverified.
 - TC-RECV-017 through 019 and 025 include an HTML 503 with Retry-After, restart before retry, identical bytes, full and partial responses, invalid counts, 400 quarantine and a 64 KiB success. The complete status, TLS, timeout and eighth-attempt fault matrix remains pending.
 - TC-RECV-021 provides an opt-in driver for independent JSON exports. Its full three-language and official collector path has not been established by this repository's tests.
 - TC-RECV-022 records five offers during an outage and reconciles all accepted spans. Sustained throughput, memory and filesystem benchmarks remain pending.
