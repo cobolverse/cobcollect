@@ -14,6 +14,13 @@ with tempfile.TemporaryDirectory() as root:
                 break
             except ConnectionError: time.sleep(.02)
         assert subprocess.run([EXE],env=env,capture_output=True,timeout=3).returncode==2
+        for private in (d, d / ".cc"):
+            private.chmod(0o750)
+            request(path="/readyz", status=503)
+            request(payload(S), 503)
+            assert not files(d)
+            private.chmod(0o700)
+            request(path="/readyz")
         request(payload(S))
         # Exclusive-create collision injects an I/O failure before the next commit.
         temp=d/'.cc/pending'

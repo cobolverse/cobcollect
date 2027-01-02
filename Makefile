@@ -111,10 +111,11 @@ build/bin/ccprop: tests/property/CCPROP.cbl src/codec/CCFILTER.cbl $(LIB_SRC) $(
 	$(COBC) -x $(COBFLAGS) --debug -I src/copy -o $@ $(filter %.cbl,$^)
 
 .PHONY: integration
-integration: build ## private HTTP, recovery and forwarding checks
+integration: build build/queue-probe ## private HTTP, recovery and forwarding checks
 	@python3 tests/integration/receiver.py
 	@python3 tests/integration/boundaries.py
 	@python3 tests/integration/recovery.py
+	@python3 tests/integration/crash.py
 	@python3 tests/integration/outage.py
 
 .PHONY: site site-check
@@ -124,3 +125,8 @@ site: ## package the verified static release in build/pages
 site-check: site ## run the native and browser-target factory models
 	@node tests/browser/model.mjs
 	@$(PYTHON) tests/browser/release.py
+
+# Link fault injection into the test executable only.
+build/queue-probe: tests/integration/queue_probe.c build/queue.o
+	$(CC) $(CPPFLAGS) $(CFLAGS) -std=c11 -Wall -Wextra -Werror -O2 \
+	  -I src/platform -o $@ $^ -Wl,--wrap=fsync -lcurl -lcrypto

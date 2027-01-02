@@ -8,6 +8,9 @@ All notable changes to this project are documented here. The format is
 
 ### Fixed
 
+- Preserve unrecognized temporary files and completed batches when startup detects an ambiguous queue. Validate the complete spool before reclaiming verified files.
+- Return 503 on readiness and nonempty admissions if a queue directory loses its private permissions.
+
 - Keep full validation from recursively invoking evaluations inside the isolated grading checkout.
 
 ### Added

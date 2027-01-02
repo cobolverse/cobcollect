@@ -49,6 +49,12 @@ build/cobcollect
 
 HTTPS export verifies the peer and hostname. HTTP export is limited to literal loopback. Use TLS termination for remote clients. The container starts as UID 10001. Mount queue and inputs with matching ownership or override the runtime user to match the host. Publishing a container port alone cannot reach a loopback-only listener.
 
+## Recover a stopped queue
+
+Restart with the original mode, destination, and policy files. The worker verifies both the queue and its private metadata before cleaning up a confirmed uncommitted write or a completed delivery. A partial temporary file, an unlisted entry or a digest mismatch stops startup with exit 1. Preserve the whole directory, including the hidden .cc subdirectory, for offline reconciliation. Do not erase a temporary file to force startup.
+
+Readiness and new nonempty admissions return 503 if either directory loses its private 0700 mode. Restore ownership and permissions before resuming traffic. A failed sync can leave a batch on disk even when its caller saw a failure. Deduplicate at the sink.
+
 ## Operating limits
 
 - The receiver allows 128 spans and 1 MiB per request, 100 authenticated trace requests per second and eight open connections. Readiness fails when storage has no free slot. The default is 256 slots, configurable up to 4096.

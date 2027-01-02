@@ -16,4 +16,12 @@ Replay with PROP_SEED=19121 PROP_CASES=5000 make property. The integration runne
 
 For browser tests provide playwright-core via NODE_PATH and install Chrome. Run node tests/browser/site.cjs. The server hosts the real static assets under the project prefix. The test exercises desktop and narrow viewport emulation in software WebGL, fallback without WebGL, keyboard activation, selection, a simulated context loss and recovery from an invalid manifest. Separate manual review is still needed for assistive technologies, hardware and color baselines.
 
+## Recovery fault tests
+
+Run make build/queue-probe and then python3 tests/integration/crash.py. The Linux test linker wraps fsync in a dedicated executable linked to the production queue object. No fault hooks are installed in the service. Each of 14 sync calls in reservation, publication, attempt accounting, completion and reclamation is interrupted twice. One run exits immediately and the other simulates a full device. Each resulting spool is reopened twice to check idempotence. The test never contacts a backend.
+
+These checks simulate a process exiting and a syscall failing. They do not simulate storage hardware, write-cache loss, short writes or a power cut during the rename itself.
+
+## Interoperability
+
 The opt-in tests/integration/interop.py accepts three external synthetic JSON exports and two local destinations. Check its --help output before running. Verify persistence independently at the store. See the [case ledger](../specs/implemented/trace-receiver/IMPLEMENTATION.md) for remaining release evidence.
